@@ -64,10 +64,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<user>/llmscorecard"
-Source = "https://github.com/<user>/llmscorecard"
-Issues = "https://github.com/<user>/llmscorecard/issues"
-Changelog = "https://github.com/<user>/llmscorecard/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/jaeday1212/llmscorecard"
+Source = "https://github.com/jaeday1212/llmscorecard"
+Issues = "https://github.com/jaeday1212/llmscorecard/issues"
+Releases = "https://github.com/jaeday1212/llmscorecard/releases"
 
 [tool.setuptools.packages.find]
 include = ["llmscorecard*"]
