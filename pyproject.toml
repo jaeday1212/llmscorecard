@@ -1,47 +1,79 @@
 [build-system]
-requires = ["setuptools>=77", "wheel"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "llmscorecard"
-description = "UNFINISHED/EXPERIMENTAL placeholder package (non-working)."
-readme = "README.md"
+version = "0.0.3"
+description = "Regression-based LLM benchmark ratings + publication-ready scorecards."
+readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.9"
-dynamic = ["version"]
-license = "MIT"
-license-files = ["LICENSE"]
+license = { file = "LICENSE" }
 
-dependencies = [
-  "numpy",
-  "scikit-learn",
+authors = [
+  { name = "YOUR NAME" },
+]
+
+keywords = [
+  "llm",
+  "benchmark",
+  "evaluation",
+  "regression",
+  "leaderboard",
+  "report",
+  "stats",
+  "ai",
 ]
 
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
-  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
-authors = [
-  { name = "Jayden Tillery", email = "jbtillery01@gmail.com" },
+dependencies = [
+  "numpy>=1.23",
+  "scikit-learn>=1.2",
 ]
 
 [project.optional-dependencies]
+report = [
+  "jinja2>=3.1",
+  "plotly>=5.0",
+]
+
+stats = [
+  "pandas>=2.0",
+  "statsmodels>=0.14",
+]
+
 dev = [
-  "build",
-  "twine",
+  "pytest>=7",
+  "ruff>=0.5",
+  "build>=1.2",
+  "twine>=5",
 ]
 
 [project.urls]
-Homepage = "https://github.com/jaeday1212/llmscorecard"
-
-[tool.setuptools.dynamic]
-version = { attr = "llmscorecard.__version__" }
+Homepage = "https://github.com/<user>/llmscorecard"
+Source = "https://github.com/<user>/llmscorecard"
+Issues = "https://github.com/<user>/llmscorecard/issues"
+Changelog = "https://github.com/<user>/llmscorecard/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["llmscorecard*"]
+
+# Packaging verification checklist:
+#   python -m build
+#   twine check --strict dist/*
+#   pip install dist/*.whl
+#   python -c "import llmscorecard; print(getattr(llmscorecard, '__version__', 'no __version__ set'))"
