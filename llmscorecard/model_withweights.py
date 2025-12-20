@@ -8,7 +8,11 @@ generic_type = TypeVar("T")
 
 class Model_Evaluator:
     """Runs predictions over rows and computes metrics."""
-    def __init__(self, predict: List[generic_type], metrics: Dict[generic_type]) -> generic_type: # Not sure of inputs or returns yet
+    def __init__(
+        self,
+        predict: List[generic_type],
+        metrics: Dict[str, generic_type],
+    ) -> None:  # Not sure of inputs or returns yet
         self.predict = predict
         self.metrics = metrics
     def rating_check(self):
